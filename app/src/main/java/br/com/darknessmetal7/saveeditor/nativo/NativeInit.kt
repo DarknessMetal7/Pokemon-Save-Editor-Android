@@ -5,9 +5,9 @@ import java.io.File
 
 /**
  * Inicializacao do motor nativo:
- *  1. Extrai assets/personal/* (tabelas do PKSM-Core, copiadas para
- *     o APK pelo CI) para filesDir/personal/, de forma idempotente
- *     (so copia o que falta ou mudou de tamanho).
+ *  1. Extrai os arquivos de assets/personal/ (tabelas do PKSM-Core,
+ *     copiadas para o APK pelo CI) para filesDir/personal/, de forma
+ *     idempotente (so copia o que falta ou mudou de tamanho).
  *  2. Cria filesDir/strings/ (o core espera a pasta; nao usamos as
  *     strings dele).
  *  3. nativeInit faz chdir(filesDir): o core le "personal/..."
