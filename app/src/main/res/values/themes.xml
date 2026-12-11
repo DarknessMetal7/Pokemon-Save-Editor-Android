@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema escuro preto+roxo (a interface Compose define as cores;
+         este tema so cobre a janela/splash do sistema). -->
+    <style name="Theme.PokemonSaveEditor" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B0614</item>
+        <item name="android:statusBarColor">#0B0614</item>
+        <item name="android:navigationBarColor">#0B0614</item>
+        <item name="android:colorAccent">#9D4EDD</item>
+    </style>
+</resources>
