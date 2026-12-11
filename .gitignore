@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+local.properties
+# PKSM-Core e clonado somente no CI (nunca commitar o core).
+app/src/main/cpp/core/
+# Tabelas Personal sao copiadas pelo CI a partir do core.
+app/src/main/assets/personal/*
+!app/src/main/assets/personal/README.md
+*.apk
