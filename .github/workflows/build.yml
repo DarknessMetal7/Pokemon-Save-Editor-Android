@@ -1,0 +1,76 @@
+name: Build APK debug
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Sem wrapper jar commitado: Gradle 8.9 fixado aqui.
+      - name: Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      # NDK e CMake fixados (mesmas versoes do app/build.gradle.kts).
+      - name: Instalar NDK e CMake
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "ndk;27.2.12479018" "cmake;3.22.1" || true
+          test -d "$ANDROID_HOME/ndk/27.2.12479018"
+          test -d "$ANDROID_HOME/cmake/3.22.1"
+
+      # PKSM-Core SOMENTE no CI (nunca commitado neste repo):
+      # clone recursivo (traz memecrypto e pcg-cpp) no commit fixado.
+      - name: Clonar PKSM-Core (pin)
+        run: |
+          git clone --recursive https://github.com/FlagBrew/PKSM-Core.git \
+            app/src/main/cpp/core
+          git -C app/src/main/cpp/core checkout \
+            05f1be33c86d98ab379b7f0ae3db455e7782e50f
+          git -C app/src/main/cpp/core submodule update --init --recursive
+          test -d app/src/main/cpp/core/memecrypto
+          test -d app/src/main/cpp/core/source/sav
+
+      # Tabelas Personal entram no APK como assets (o app extrai
+      # para filesDir/personal/ na primeira abertura).
+      - name: Copiar tabelas Personal para assets
+        run: |
+          cp -r app/src/main/cpp/core/personals/* app/src/main/assets/personal/
+          rm -f app/src/main/assets/personal/README.md
+          ls -la app/src/main/assets/personal/
+          test "$(ls app/src/main/assets/personal/ | wc -l)" -ge 12
+
+      - name: Conferencias rapidas (sem INTERNET, sprites presentes)
+        run: |
+          ! grep -q "android.permission.INTERNET" \
+            app/src/main/AndroidManifest.xml
+          test -f app/src/main/assets/sprites.zip
+          test -f app/src/main/assets/dados.json
+
+      # Testes unitarios JVM + APK debug (assinatura debug padrao).
+      - name: Testes e build debug
+        run: gradle testDebugUnitTest assembleDebug --stacktrace
+
+      - name: Renomear APK
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk \
+            Pokemon-Save-Editor-Android-debug.apk
+          ls -la Pokemon-Save-Editor-Android-debug.apk
+
+      - name: Upload do APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pokemon-Save-Editor-Android-debug
+          path: Pokemon-Save-Editor-Android-debug.apk
