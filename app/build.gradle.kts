@@ -15,8 +15,8 @@ android {
         applicationId = "br.com.darknessmetal7.saveeditor"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-debug"
+        versionCode = 2
+        versionName = "0.2.0-debug"
 
         ndk {
             // Redmi 13C = arm64-v8a; armeabi-v7a cobre aparelhos
