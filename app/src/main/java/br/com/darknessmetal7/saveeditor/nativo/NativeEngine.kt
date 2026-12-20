@@ -145,7 +145,7 @@ object NativeEngine {
                         build.toNativeArray(), Random.nextInt(),
                     )
                     if (gate != 0) {
-                        return@edit "Só de vitrine: " +
+                        return@edit "Não dá para injetar: " +
                             NativeBridge.nativeReasonText(gate)
                     }
                     val dest: Int
