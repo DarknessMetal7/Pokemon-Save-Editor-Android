@@ -87,17 +87,17 @@ class Legality(private val data: GameData) {
         val problems = mutableListOf<String>()
         if (gen !in 1..7) return listOf("Geração não suportada (só Gen 1 a 7).")
         val species = data.species(build.species)
-            ?: return listOf("Espécie desconhecida: só de vitrine.")
+            ?: return listOf("Espécie desconhecida: não dá para injetar.")
         if (!speciesInGame(species, gen)) {
-            problems += "${species.nome} não existe na Gen $gen: só de vitrine."
+            problems += "${species.nome} não existe na Gen $gen: não dá para injetar."
         }
         if (!formLegalInGen(build.species, build.form, gen)) {
-            problems += "Esta forma não é confirmada/legal na Gen $gen: só de vitrine."
+            problems += "Esta forma não é confirmada/legal na Gen $gen: não dá para injetar."
         }
         build.moves.forEach { move ->
             if (move != 0 && !moveLegalInGen(build.species, move, gen, build.form)) {
                 problems += "Golpe ${data.moveName(move)} não é aprendido " +
-                    "por ${species.nome} na Gen $gen: só de vitrine."
+                    "por ${species.nome} na Gen $gen: não dá para injetar."
             }
         }
         if (build.moves.all { it == 0 }) {
@@ -111,10 +111,10 @@ class Legality(private val data: GameData) {
         if (gen >= 3) {
             if (build.ability != 0 && !abilityLegalInGen(build.ability, gen)) {
                 problems += "Habilidade ${data.abilityName(build.ability)} " +
-                    "não existe na Gen $gen: só de vitrine."
+                    "não existe na Gen $gen: não dá para injetar."
             }
             if (build.abilitySlot == 2 && gen < 5) {
-                problems += "Habilidade oculta não existe na Gen $gen: só de vitrine."
+                problems += "Habilidade oculta não existe na Gen $gen: não dá para injetar."
             }
         }
         if (!itemLegalInGen(build.item, gen)) {
@@ -122,7 +122,7 @@ class Legality(private val data: GameData) {
                 "Na Gen 1 não existe item segurado: deixe sem item."
             } else {
                 "Item ${data.itemName(build.item)} não existe/sem " +
-                    "equivalente na Gen $gen: só de vitrine."
+                    "equivalente na Gen $gen: não dá para injetar."
             }
         }
         if (build.level !in 1..100) problems += "Nível fora de 1 a 100."

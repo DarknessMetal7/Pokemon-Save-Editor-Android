@@ -70,6 +70,7 @@ class GameData internal constructor(
                 require(e.dex == i + 1) { "dados.json: dex fora de ordem em ${i + 1}" }
             }
 
+            var indiceForma = 0
             val formas = root.getJSONArray("formas").mapObjects { o ->
                 FormEntry(
                     dex = o.getInt("dex"),
@@ -78,6 +79,7 @@ class GameData internal constructor(
                     nome = o.getString("no"),
                     jogosTxt = o.getString("jt"),
                     build = if (o.isNull("build")) null else parseBuild(o.getJSONObject("build")),
+                    indice = indiceForma++,
                 )
             }
             require(formas.size == 289) { "dados.json: formas != 289" }
