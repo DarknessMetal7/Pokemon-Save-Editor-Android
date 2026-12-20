@@ -58,6 +58,8 @@ data class FormEntry(
     val nome: String,
     val jogosTxt: String,
     val build: Build?,
+    /** Posição na lista de formas (0–288), p/ o sprite da forma. */
+    val indice: Int = -1,
 )
 
 data class ItemEntry(
