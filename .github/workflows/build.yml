@@ -52,6 +52,18 @@ jobs:
           ls -la app/src/main/assets/personal/
           test "$(ls app/src/main/assets/personal/ | wc -l)" -ge 12
 
+      - name: Conferir sprites embutidos (1025 + 289 formas)
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          nomes = zipfile.ZipFile("app/src/main/assets/sprites.zip").namelist()
+          base = [n for n in nomes if n.startswith("sprites/") and "/formas/" not in n and n.endswith(".png")]
+          formas = [n for n in nomes if n.startswith("sprites/formas/") and n.endswith(".png")]
+          assert len(base) == 1025, len(base)
+          assert len(formas) == 289, len(formas)
+          print("sprites.zip ok:", len(base), "+", len(formas))
+          PY
+
       - name: Conferencias rapidas (sem INTERNET, sprites presentes)
         run: |
           ! grep -q "android.permission.INTERNET" \
