@@ -81,7 +81,7 @@ class LegalityTest {
         assertFalse(legality.buildLegalInGen(build(species = 1025), gen = 7))
         assertTrue(
             legality.buildProblems(build(species = 1025), gen = 7)
-                .any { it.contains("vitrine") },
+                .any { it.contains("não dá para injetar") },
         )
     }
 
