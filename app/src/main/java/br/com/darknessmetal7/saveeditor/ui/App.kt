@@ -442,7 +442,7 @@ fun App() {
                                 busy = false
                                 if (reason != null) {
                                     dialog = InfoDialog(
-                                        "Só de vitrine",
+                                        "Não injeta neste jogo",
                                         "O motor recusou esta build para este " +
                                             "jogo: $reason\n\nNada foi escrito.",
                                     )
@@ -568,7 +568,7 @@ private fun HomeScreen(
                 "jogo pelo conteúdo (motor PKSM-Core), mostra seu time e só " +
                 "grava depois de backup verificado, edição numa cópia e " +
                 "verificação de checksum. Conteúdo que não existe no jogo " +
-                "carregado fica só de vitrine: visível, mas nunca injetado.",
+                "carregado fica só para ver: visível, mas nunca injetado.",
         )
         Card(colors = CardDefaults.cardColors(containerColor = Superficie2)) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -801,7 +801,7 @@ private fun AboutScreen() {
             "Editor de saves de Pokémon Gen 1 a 7 para emuladores Android, " +
                 "com builds semi-prontas (competitivo e história), edição " +
                 "somente com conteúdo legítimo do jogo carregado e o resto " +
-                "só de vitrine.",
+                "só para ver, sem injetar.",
         )
         Text("Motor de save", fontWeight = FontWeight.Bold)
         Text(
@@ -823,12 +823,12 @@ private fun AboutScreen() {
             "• Ainda não testado no Redmi 13C nem em saves reais: teste " +
                 "num save descartável primeiro.\n" +
                 "• Gen 8/9 e Let's Go: recusados sem escrever.\n" +
-                "• Formas sem índice confirmado ficam só de vitrine.\n" +
+                "• Formas sem índice confirmado ficam só para ver.\n" +
                 "• Habilidade oculta na Gen 4 é recusada (a confirmar).\n" +
                 "• Gênero da build não é editável (sem dados de proporção " +
                 "de gênero por espécie nesta versão).\n" +
                 "• Sem internet: sprites e dados são embutidos no APK.",
         )
-        Text("Versão 0.1.0-debug (assinatura debug, para teste).")
+        Text("Versão 0.2.0-debug (assinatura debug, para teste).")
     }
 }

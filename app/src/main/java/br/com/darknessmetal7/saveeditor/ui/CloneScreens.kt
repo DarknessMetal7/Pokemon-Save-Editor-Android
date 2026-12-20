@@ -112,7 +112,7 @@ fun CloneListScreen(
             FilterChip(
                 selected = !onlyGame,
                 onClick = { onlyGame = false },
-                label = { Text("Ver todos (vitrine)") },
+                label = { Text("Ver todos") },
             )
             FilterChip(
                 selected = !showForms,
@@ -127,11 +127,11 @@ fun CloneListScreen(
         }
         Text(
             if (showForms) {
-                "${formRows.size} formas. Quase todas são só de vitrine " +
+                "${formRows.size} formas. Quase todas são só para ver " +
                     "(sem build/índice confirmado); só forma clonável e " +
                     "legal neste jogo pode ser editada."
             } else {
-                "${speciesRows.size} espécies. Em vermelho: só de vitrine " +
+                "${speciesRows.size} espécies. Em vermelho: não injeta " +
                     "neste jogo (não dá para clonar)."
             },
             style = MaterialTheme.typography.bodySmall,
@@ -173,7 +173,7 @@ fun CloneListScreen(
                                 )
                                 if (!inGame) {
                                     Text(
-                                        "Só de vitrine: não existe na Gen $generation.",
+                                        "Não injeta: não existe na Gen $generation.",
                                         color = VermelhoVitrine,
                                         style = MaterialTheme.typography.bodySmall,
                                     )
@@ -229,7 +229,7 @@ fun CloneListScreen(
                             Modifier.fillMaxWidth().padding(10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            SpriteImage(form.dex, 56.dp)
+                            SpriteImage(form.dex, 56.dp, indiceForma = form.indice)
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(
@@ -244,7 +244,7 @@ fun CloneListScreen(
                                 Text(form.jogosTxt, style = MaterialTheme.typography.bodySmall)
                                 if (!usable) {
                                     Text(
-                                        "Só de vitrine neste jogo.",
+                                        "Não injeta neste jogo.",
                                         color = VermelhoVitrine,
                                         style = MaterialTheme.typography.bodySmall,
                                     )
@@ -326,7 +326,7 @@ fun EditBuildScreen(
             ) {
                 Column(Modifier.padding(12.dp)) {
                     Text(
-                        "Ajuste antes de clonar (só de vitrine até corrigir):",
+                        "Ajuste antes de clonar (não injeta até corrigir):",
                         color = VermelhoVitrine,
                         fontWeight = FontWeight.Bold,
                     )
@@ -347,7 +347,7 @@ fun EditBuildScreen(
             ) {
                 Text(
                     "Golpe ${index + 1}: ${data.moveName(move)}" +
-                        if (!legal) " — só de vitrine, troque" else "",
+                        if (!legal) " — não injeta, troque" else "",
                     color = if (legal) {
                         MaterialTheme.colorScheme.onSurface
                     } else {
@@ -408,7 +408,7 @@ fun EditBuildScreen(
             ) {
                 Text(
                     "Item: ${data.itemName(build.item)}" +
-                        if (!itemLegal) " — só de vitrine, troque" else "",
+                        if (!itemLegal) " — não injeta, troque" else "",
                     color = if (itemLegal) {
                         MaterialTheme.colorScheme.onSurface
                     } else {
@@ -514,7 +514,7 @@ fun EditBuildScreen(
                     PickerOption(
                         move,
                         data.moveName(move) +
-                            (if (legal) "" else " — só de vitrine") +
+                            (if (legal) "" else " — não injeta") +
                             if (move in build.moves) " (já escolhido)" else "",
                         legal && move !in build.moves,
                         vitrine = !legal,
@@ -542,7 +542,7 @@ fun EditBuildScreen(
                         ability * 10 + slot,
                         data.abilityName(ability) +
                             (if (slot == 2) " (oculta)" else "") +
-                            if (legal) "" else " — só de vitrine",
+                            if (legal) "" else " — não injeta",
                         legal,
                         vitrine = !legal,
                     )
@@ -581,7 +581,7 @@ fun EditBuildScreen(
                         val legal = legality.itemLegalInGen(item.id, generation)
                         PickerOption(
                             item.id,
-                            item.nome + if (legal) "" else " — só de vitrine",
+                            item.nome + if (legal) "" else " — não injeta",
                             legal,
                             vitrine = !legal,
                         )
